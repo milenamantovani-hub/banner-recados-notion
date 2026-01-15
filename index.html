@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    .banner-recados {
+      width: 100%;
+      height: 60px;
+      background: #fbbf24;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+
+    .recado {
+      position: absolute;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .recado.ativo {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner-recados">
+    <div class="recado ativo">📢 Atendimento: 8h às 18h</div>
+    <div class="recado">🎉 Promoção válida até sexta-feira</div>
+    <div class="recado">🚚 Entregas às quartas e sextas</div>
+  </div>
+
+  <script>
+    const recados = document.querySelectorAll(".recado");
+    let index = 0;
+
+    setInterval(() => {
+      recados[index].classList.remove("ativo");
+      index = (index + 1) % recados.length;
+      recados[index].classList.add("ativo");
+    }, 5000);
+  </script>
+
+</body>
+</html>
